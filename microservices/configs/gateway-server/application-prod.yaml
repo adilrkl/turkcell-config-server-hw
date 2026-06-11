@@ -1,0 +1,6 @@
+eureka:
+    client:
+        service-url:
+            defaultZone: http://eureka.prod.turkcell.com:8761/eureka/
+        fetch-registry: true
+        register-with-eureka: true
