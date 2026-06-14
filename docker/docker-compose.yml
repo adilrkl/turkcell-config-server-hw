@@ -84,6 +84,25 @@ services:
     ports:
       - "5050:80"
 
+  # AUTH (10 Haziran dersi): Keycloak kimlik sağlayıcı.
+  # realm-export.json otomatik import edilir (realm + bff-client + testuser).
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: keycloak
+    restart: unless-stopped
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./keycloak:/opt/keycloak/data/import
+    networks:
+      - kafka-net
+
 volumes:
   kafka-data:
   product-db-data:
